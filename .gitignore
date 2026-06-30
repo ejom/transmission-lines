@@ -1,0 +1,76 @@
+# ===========================
+# Ansys HFSS / AEDT .gitignore
+# ===========================
+
+# Lock files (created while a project is open)
+*.lock
+*.aedt.lock
+
+# Results, simulation data, and mesh caches
+*.aedtresults/
+*.results/
+*.aedb/
+*.atemp/
+*.cache/
+
+# Auto-recovery / backup files
+*.aedt.auto
+*.aedt.bak
+*.adp.auto
+*.adp.bak
+*~*.aedt
+
+# Report and post-processing temp files
+*.rrf
+*.rep
+*.flux
+*.fld
+*.csv.bak
+
+# HPC / distributed solve job files
+*.q
+*.batchoptions
+*.pbs
+*.job
+
+# Ansys Electronics Desktop temp/project working dirs
+*.pyaedt/
+pyaedt_temp/
+TempProjectDir/
+*.tmp
+
+# Solver-specific intermediate files
+*.asol
+*.mesh
+*.dsn
+*.sNp.bak
+
+# Log files
+*.log
+*.aedtlog
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python (if using PyAEDT scripting alongside)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.env
+
+# ===========================
+# Notes:
+# - Keep *.aedt (the main project file) tracked — it's usually
+#   what you actually want under version control.
+# - *.aedb is the design database folder generated alongside
+#   the .aedt file; it's regenerable but can be large/binary,
+#   so it's excluded by default. Remove that line if you want
+#   to track it (e.g., for full reproducibility without re-solving).
+# - Results folders can get huge fast (especially parametric
+#   sweeps/optimetrics) — definitely worth excluding.
+# ===========================
